@@ -1,0 +1,1079 @@
+{
+ "card": {
+  "acknowledgments": [
+   {
+    "credits": [
+     {
+      "name": "francescobozzo, gufo-org/gufo#1340",
+      "url": "https://github.com/gufo-org/gufo/pull/1340"
+     },
+     {
+      "name": "Majid Daliri, Christopher Musco, Ananda Theertha Suresh",
+      "url": "https://arxiv.org/abs/2408.07978"
+     },
+     {
+      "name": "Joseph Rowan, Buu Phan, Ashish Khisti",
+      "url": "https://arxiv.org/abs/2506.05632"
+     },
+     {
+      "name": "ashalliants, ashalliants/ninfer-3090#561",
+      "url": "https://github.com/ashalliants/ninfer-3090/pull/561"
+     }
+    ],
+    "technique": "Drafter proposals coupled to the request's own Gumbel-Max draw (exact at T>0)"
+   },
+   {
+    "credits": [
+     {
+      "name": "francescobozzo, gufo#1340 \"Lead 3\"",
+      "url": "https://github.com/gufo-org/gufo/pull/1340"
+     }
+    ],
+    "technique": "Per-step drafter-confidence verify width"
+   },
+   {
+    "credits": [
+     {
+      "name": "francescobozzo, gufo#1340 (E1(b))",
+      "url": "https://github.com/gufo-org/gufo/pull/1340"
+     }
+    ],
+    "technique": "Direct FP16 attention output (flash2_o16, \"E1(b)\") for prefill"
+   },
+   {
+    "credits": [
+     {
+      "name": "francescobozzo, gufo#1340 (small-kernel latency focus)",
+      "url": "https://github.com/gufo-org/gufo/pull/1340"
+     }
+    ],
+    "technique": "Coalesced b128 conv-weight loads in short-conv KV prep"
+   },
+   {
+    "credits": [
+     {
+      "name": "danielhanchen, unslothai/llama.cpp#417",
+      "url": "https://github.com/unslothai/llama.cpp/pull/417"
+     }
+    ],
+    "technique": "MoE gate/up rows-per-wave sweep (R=2, 16 waves per WG)"
+   },
+   {
+    "credits": [
+     {
+      "name": "woct0rdho, feather-attn",
+      "url": "https://github.com/woct0rdho/feather-attn"
+     }
+    ],
+    "technique": "Register-packed f16 P->A WMMA pass-through in far attention"
+   },
+   {
+    "credits": [
+     {
+      "name": "Annieren, ggml-org/llama.cpp#26301",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/26301"
+     },
+     {
+      "name": "shawnshekari",
+      "url": "https://github.com/shawnshekari/strixite"
+     }
+    ],
+    "technique": "Fused Q8-out Q8_0 MoE decode matvec"
+   },
+   {
+    "credits": [
+     {
+      "name": "shawnshekari",
+      "url": "https://github.com/shawnshekari/strixite"
+     }
+    ],
+    "technique": "Single-token multi-matrix projection fusion (-136 dispatches/step)"
+   },
+   {
+    "credits": [
+     {
+      "name": "pwilkin, ggml-org/llama.cpp#32218 (`graph_inkling2`)",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32218"
+     }
+    ],
+    "technique": "DSpark drafter graph (3-layer DFlare plus Markov head)"
+   },
+   {
+    "credits": [
+     {
+      "name": "ggml-org/llama.cpp#32694",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32694"
+     },
+     {
+      "name": "ggml-org/llama.cpp#32695",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32695"
+     },
+     {
+      "name": "Unsloth unsloth/Inkling-2-Mini-GGUF rev 8078d149",
+      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+     }
+    ],
+    "technique": "Inkling-2 target layout (inkling2 / inkling2_loop tensor names)"
+   },
+   {
+    "credits": [
+     {
+      "name": "Tri Dao, FlashAttention-2",
+      "url": "https://arxiv.org/abs/2307.08691"
+     }
+    ],
+    "technique": "FlashAttention-2 online-softmax tiling"
+   }
+  ],
+  "features": {
+   "api": {
+    "status": "yes",
+    "value": {
+     "endpoint": "/v1/chat/completions",
+     "style": "openai"
+    }
+   },
+   "audio": {
+    "status": "n/a",
+    "value": null
+   },
+   "concurrency": {
+    "status": "yes",
+    "value": {
+     "pending_requests": null,
+     "rows": 4
+    }
+   },
+   "context": {
+    "status": "yes",
+    "value": {
+     "native": 1048576,
+     "tokens": 262144
+    }
+   },
+   "image_input": {
+    "status": "yes",
+    "value": {
+     "projector": "mmproj-F16.gguf"
+    }
+   },
+   "max_output_tokens": {
+    "status": "yes",
+    "value": {
+     "max_tokens": 4096
+    }
+   },
+   "reasoning_effort": {
+    "status": "yes",
+    "value": {
+     "default": "high",
+     "levels": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+     ]
+    }
+   },
+   "sampling": {
+    "status": "yes",
+    "value": null
+   },
+   "speculative_decoding": {
+    "status": "yes",
+    "value": {
+     "depth": 3,
+     "drafter": "unsloth/Inkling-2-Mini-GGUF",
+     "method": "dflash"
+    }
+   },
+   "thinking": {
+    "status": "yes",
+    "value": {
+     "default": true,
+     "mode": "toggle"
+    }
+   },
+   "tool_calling": {
+    "status": "yes",
+    "value": null
+   }
+  },
+  "license": "apache-2.0",
+  "memory_bytes": 38000000000,
+  "raw_runs": [
+   "raw/perf_loom.jsonl",
+   "raw/c4_off.jsonl",
+   "raw/c4_on.jsonl",
+   "raw/c4_steady_off.jsonl",
+   "raw/sensors.jsonl",
+   "raw/env.json",
+   "raw/sampling.json",
+   "raw/block.log",
+   "raw/commands.txt",
+   "raw/gates_t68_LEVEL_full.json"
+  ],
+  "reproduce_script": "reproduce.sh"
+ },
+ "devices": {
+  "strix-halo": {
+   "gates": {
+    "agent": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "agent_think_off": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "compare": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "consistency": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "golden": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "sampling": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "spec": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    },
+    "vision": {
+     "date": "2026-11-25",
+     "detail": null,
+     "level": "full",
+     "programs_sha256": "e6bb54d16cf45b1f61a3d2be8979977c89d09eb21812284b4cb1214bba05af76",
+     "source": "local-2",
+     "status": "pass"
+    }
+   },
+   "performance": {
+    "baseline": {
+     "args": "-ngl 99 -cram 0 -c 38000 -kvu -np 1 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0 (c4: -c 35024 -np 4)",
+     "name": "llama.cpp",
+     "version": "llamacpp-rocm/b1383"
+    },
+    "sessions": [
+     {
+      "aggregate": "median",
+      "commands": [
+       "halo3: one halo3 lock per cold session (Neon's trials may run between sessions): loom-pi gpu run halo3 --purpose \"card t68 session N\" --priority quality --timing --eta 35 --wait 3600 -- bash devtest/card/run_session_t68.sh cardt68h3 N   (N = 1..4)",
+       "box: python cardp04/devtest/card_block.py out_cardt68h3 --pkg work/inkling2/.loom-distro/pkgs/d9f77b3f01 --scripts cardp04/skills/loom-benchmark/scripts --sessions 1 --first N --reps 3 --cool-c 60 --quiet-s 45 --cool-cap-s 480 --tag cardt68h3 --box \"halo3 (xsj-aimlab-halo-02)\"",
+       "loom-serve --model=<pkg>/model.json --device=amdgpu://?completion_spin_ns=4294967295 --listen=127.0.0.1:PORT --heartbeat_ms=1000 --pool_backing=fixed --parameter_mode=preload   (drafted: the package's own depth 3; undrafted: a deployment document with draft_depth 0)",
+       "c4_steady.py URL 4 --model Inkling-2-Mini --mode wall [--drafted]   (4 requests, one prompt, 120 tokens, T=1/top_p 1/top_k 0, seeds 42-45, prefill included; drafting on/off)",
+       "perf rows: decode 300 tokens, 2k 256 tokens, 32k 128 tokens, prefill documents 1k/2k/8k/16k/32k (max_tokens 4): seeded T=1 top_p 1 top_k 0, 3 reps per cold session, 4 cold sessions",
+       "class rows: prose/code/chat x 3 per session (devtest/card/measure_classes.py), 300 tokens, T=1",
+       "gates: gates.sh LEVEL=full on the developer machine (Ubuntu 24.04, finish t68-mwwextw2, 2026-11-25), programs sha256 96a4f1287bb9; reused, not re-run"
+      ],
+      "date": "2026-11-25",
+      "draft_depth": 3,
+      "metrics": {
+       "decode": {
+        "acceptance": 0.199,
+        "baseline": 15.7,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         15.74
+        ],
+        "loom": 54.2,
+        "loom_ci": {
+         "high": 54.36,
+         "level": 0.95,
+         "low": 54.05,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         54.05,
+         54.36,
+         54.26,
+         54.2
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-baef2cccfb7d510f82cd0b01d659b9722eb5fc3a338b55bed1e49c0c805daee4-0",
+           "value": 15.74
+          }
+         ],
+         "loom": [
+          {
+           "acceptance": 0.192,
+           "id": "cardt68h3-s1",
+           "value": 54.05
+          },
+          {
+           "acceptance": 0.197,
+           "id": "cardt68h3-s2",
+           "value": 54.36
+          },
+          {
+           "acceptance": 0.201,
+           "id": "cardt68h3-s3",
+           "value": 54.26
+          },
+          {
+           "acceptance": 0.203,
+           "id": "cardt68h3-s4",
+           "value": 54.2
+          }
+         ]
+        }
+       },
+       "decode_2k": {
+        "acceptance": 0.236,
+        "baseline": 14.9,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         14.87
+        ],
+        "loom": 52.8,
+        "loom_ci": {
+         "high": 53.31,
+         "level": 0.95,
+         "low": 51.23,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         53.31,
+         51.23,
+         52.99,
+         52.58
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-211072b121bb55f4152ffff01dc63ed9b45fc91499244f652ed0f3accc081232-0",
+           "value": 14.87
+          }
+         ],
+         "loom": [
+          {
+           "acceptance": 0.239,
+           "id": "cardt68h3-s1",
+           "value": 53.31
+          },
+          {
+           "acceptance": 0.209,
+           "id": "cardt68h3-s2",
+           "value": 51.23
+          },
+          {
+           "acceptance": 0.243,
+           "id": "cardt68h3-s3",
+           "value": 52.99
+          },
+          {
+           "acceptance": 0.233,
+           "id": "cardt68h3-s4",
+           "value": 52.58
+          }
+         ]
+        }
+       },
+       "decode_32k": {
+        "acceptance": 0.194,
+        "baseline": 10.7,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         10.71
+        ],
+        "loom": 43.1,
+        "loom_ci": {
+         "high": 43.82,
+         "level": 0.95,
+         "low": 41.98,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         43.82,
+         42.49,
+         41.98,
+         43.8
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-f5d0f8ee6ed05b04ea753865ab1f0e957609f7425d7c5ee1364fd6489701e109-0",
+           "value": 10.71
+          }
+         ],
+         "loom": [
+          {
+           "acceptance": 0.203,
+           "id": "cardt68h3-s1",
+           "value": 43.82
+          },
+          {
+           "acceptance": 0.185,
+           "id": "cardt68h3-s2",
+           "value": 42.49
+          },
+          {
+           "acceptance": 0.179,
+           "id": "cardt68h3-s3",
+           "value": 41.98
+          },
+          {
+           "acceptance": 0.209,
+           "id": "cardt68h3-s4",
+           "value": 43.8
+          }
+         ]
+        }
+       },
+       "prefill_16k": {
+        "baseline": 203.9,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         203.9
+        ],
+        "loom": 2297.5,
+        "loom_ci": {
+         "high": 2307.8,
+         "level": 0.95,
+         "low": 2295.7,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         2307.8,
+         2295.7,
+         2295.9,
+         2299.1
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-54874941d5c4e5bf5f41bc969d368a9dd632d166b16138d2cdb7e1d8f475051d-0",
+           "value": 203.9
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 2307.8
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 2295.7
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 2295.9
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 2299.1
+          }
+         ]
+        }
+       },
+       "prefill_1k": {
+        "baseline": 292.8,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         292.8
+        ],
+        "loom": 1992.1,
+        "loom_ci": {
+         "high": 2002.7,
+         "level": 0.95,
+         "low": 1990.3,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         2002.7,
+         1992.9,
+         1991.2,
+         1990.3
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-0601745463fb6b6154b28b3db56f41f20fd6bdafc8c6f9a084e6b52c3b8a2b8c-0",
+           "value": 292.8
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 2002.7
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 1992.9
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 1991.2
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 1990.3
+          }
+         ]
+        }
+       },
+       "prefill_2k": {
+        "baseline": 278.6,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         278.6
+        ],
+        "loom": 2200.3,
+        "loom_ci": {
+         "high": 2210.1,
+         "level": 0.95,
+         "low": 2190.4,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         2210.1,
+         2199.7,
+         2200.9,
+         2190.4
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-15c9e464f6979b7a7ad081ef75c8f281a0dacfc7d9f599e7b5a02dc89c4a6d1a-0",
+           "value": 278.6
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 2210.1
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 2199.7
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 2200.9
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 2190.4
+          }
+         ]
+        }
+       },
+       "prefill_32k": {
+        "baseline": 158.1,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         158.1
+        ],
+        "loom": 2174.1,
+        "loom_ci": {
+         "high": 2187.3,
+         "level": 0.95,
+         "low": 2171.3,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         2187.3,
+         2176.5,
+         2171.3,
+         2171.6
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-fce43444a1f29d43f007da0805bc8a766dee4594c468729f1defff9008401e70-0",
+           "value": 158.1
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 2187.3
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 2176.5
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 2171.3
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 2171.6
+          }
+         ]
+        }
+       },
+       "prefill_8k": {
+        "baseline": 241.5,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         241.5
+        ],
+        "loom": 2363.7,
+        "loom_ci": {
+         "high": 2378.4,
+         "level": 0.95,
+         "low": 2361.0,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         2378.4,
+         2363.3,
+         2361.0,
+         2364.0
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-1df6a72b923fcc86e2c43103e10845a5b87b19d87f98482b49c5efb40d449901-0",
+           "value": 241.5
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 2378.4
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 2363.3
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 2361.0
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 2364.0
+          }
+         ]
+        }
+       },
+       "streams4": {
+        "baseline": 39.4,
+        "baseline_from": {
+         "date": "2026-11-22",
+         "source": "devlab"
+        },
+        "baseline_runs": [
+         39.4
+        ],
+        "baseline_workload": {
+         "mode": "unrecorded"
+        },
+        "loom": 108.3,
+        "loom_ci": {
+         "high": 109.43420644630766,
+         "level": 0.95,
+         "low": 107.81940172136066,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         107.83407304555674,
+         107.80473039716458,
+         108.53349789311342,
+         108.31958748930744,
+         109.44673198305078,
+         109.42168090956453,
+         108.11672091983358,
+         108.13814350154286
+        ],
+        "measurements": {
+         "baseline": [
+          {
+           "id": "legacy-ea2d78ff70080fa6d8d33d6e091ebdac4d73bfd9cd15eded24b98a791d3a162e-0",
+           "value": 39.4
+          }
+         ],
+         "loom": [
+          {
+           "id": "cardt68h3-s1",
+           "value": 107.81940172136066
+          },
+          {
+           "id": "cardt68h3-s2",
+           "value": 108.42654269121043
+          },
+          {
+           "id": "cardt68h3-s3",
+           "value": 109.43420644630766
+          },
+          {
+           "id": "cardt68h3-s4",
+           "value": 108.12743221068823
+          }
+         ]
+        },
+        "workload": {
+         "drafted": false,
+         "max_tokens": 120,
+         "mode": "wall",
+         "prompt": "Write a very long, detailed essay about the history of lighthouses.",
+         "sampling": {
+          "seeds": [
+           42,
+           43,
+           44,
+           45
+          ],
+          "temperature": 1,
+          "top_k": 0,
+          "top_p": 1
+         },
+         "streams": 4
+        }
+       },
+       "streams4_drafted": {
+        "acceptance": 0.0,
+        "baseline": null,
+        "loom": 108.4,
+        "loom_ci": {
+         "high": 108.59563361605231,
+         "level": 0.95,
+         "low": 108.06596478346059,
+         "method": "percentile bootstrap (2000 resamples, seed 0)",
+         "sessions": 4
+        },
+        "loom_runs": [
+         108.3187627651692,
+         108.59563361605231,
+         108.52566209659122,
+         108.06596478346059
+        ],
+        "measurements": {
+         "loom": [
+          {
+           "acceptance": 0.0,
+           "id": "cardt68h3-s1",
+           "value": 108.3187627651692
+          },
+          {
+           "acceptance": 0.0,
+           "id": "cardt68h3-s2",
+           "value": 108.59563361605231
+          },
+          {
+           "acceptance": 0.0,
+           "id": "cardt68h3-s3",
+           "value": 108.52566209659122
+          },
+          {
+           "acceptance": 0.0,
+           "id": "cardt68h3-s4",
+           "value": 108.06596478346059
+          }
+         ]
+        },
+        "workload": {
+         "drafted": true,
+         "max_tokens": 120,
+         "mode": "wall",
+         "prompt": "Write a very long, detailed essay about the history of lighthouses.",
+         "sampling": {
+          "seeds": [
+           42,
+           43,
+           44,
+           45
+          ],
+          "temperature": 1,
+          "top_k": 0,
+          "top_p": 1
+         },
+         "streams": 4
+        }
+       }
+      },
+      "programs_sha256": "96a4f1287bb93129e7939b5ac005c07f9b2e0c204dd646c8ca517392ede4bf53",
+      "runs": {
+       "decode_prefill": 4,
+       "samples": {
+        "decode": 3,
+        "decode_2k": 3,
+        "decode_32k": 3,
+        "prefill_16k": 3,
+        "prefill_1k": 3,
+        "prefill_2k": 3,
+        "prefill_32k": 3,
+        "prefill_8k": 3
+       },
+       "streams4": 8
+      },
+      "sampling": {
+       "seeds": [
+        42,
+        43,
+        44,
+        45,
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        2000,
+        2001,
+        2002,
+        3000,
+        3001,
+        3002
+       ],
+       "temperature": 1.0,
+       "top_k": 0,
+       "top_p": 1.0
+      },
+      "source": "machine-halo3-t68"
+     },
+     {
+      "commands": [],
+      "date": "2026-11-25",
+      "metrics": {
+       "spec_acceptance": {
+        "loom": 0.44
+       }
+      },
+      "programs_sha256": "96a4f1287bb93129e7939b5ac005c07f9b2e0c204dd646c8ca517392ede4bf53",
+      "runs": {
+       "decode_prefill": null,
+       "streams4": null
+      },
+      "source": "local"
+     }
+    ]
+   },
+   "quick_start": {
+    "args": [
+     "--pool_backing=fixed",
+     "--parameter_mode=preload"
+    ],
+    "device": "amdgpu://?completion_spin_ns=4294967295",
+    "preset": "chat"
+   },
+   "roofline": {
+    "checkpoint": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+    "device": {
+     "bandwidth_bytes_per_s": 228000000000.0,
+     "name": "AMD Ryzen AI Max+ 395 \"Strix Halo\" (gfx1151)",
+     "peak_flops": 43800000000000.0,
+     "power_mode": "85 W",
+     "spec_peak_flops": 59000000000000.0
+    },
+    "drafting": {
+     "acceptance": null,
+     "depth": 3,
+     "method": "dflash",
+     "tokens_per_pass": null
+    },
+    "metrics": {
+     "decode": {
+      "acceptance": 0.199,
+      "acceptance_from": "session",
+      "ceiling": 40.4,
+      "efficiency": 0.52,
+      "single_pass": 55.3,
+      "tokens_per_pass": 1.597
+     },
+     "decode_2k": {
+      "acceptance": 0.236,
+      "acceptance_from": "session",
+      "ceiling": 42.2,
+      "efficiency": 0.533,
+      "single_pass": 52.3,
+      "tokens_per_pass": 1.708
+     },
+     "decode_32k": {
+      "acceptance": 0.194,
+      "acceptance_from": "session",
+      "ceiling": 35.3,
+      "efficiency": 0.581,
+      "single_pass": 42.7,
+      "tokens_per_pass": 1.582
+     },
+     "prefill_16k": {
+      "ceiling": 4297.3,
+      "efficiency": 0.445
+     },
+     "prefill_1k": {
+      "ceiling": 4762.1,
+      "efficiency": 0.445
+     },
+     "prefill_2k": {
+      "ceiling": 4614.1,
+      "efficiency": 0.445
+     },
+     "prefill_32k": {
+      "ceiling": 3989.5,
+      "efficiency": 0.445
+     },
+     "prefill_8k": {
+      "ceiling": 4469.7,
+      "efficiency": 0.445
+     },
+     "streams4": {
+      "basis": "shared-experts",
+      "ceiling": 211.8,
+      "efficiency": 0.85
+     },
+     "streams4_drafted": {
+      "ceiling": 99.3,
+      "efficiency": 0.85
+     }
+    },
+    "tool": {
+     "script": "skills/loom-roofline/roofline.py",
+     "sha256": "542fa5961598586463081bb6438d93d44e0644066e765bb025ada1ec592bf6ec",
+     "skills_commit": "unknown"
+    }
+   }
+  }
+ },
+ "repo": "loom-fun/unsloth-Inkling-2-Mini-loom",
+ "report": "generated",
+ "schema": "loom-card/3",
+ "sources": {
+  "devlab": {
+   "device": {
+    "cpu": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+    "gpu": "AMD Radeon 8060S Graphics",
+    "os": "Ubuntu 24.04"
+   },
+   "hrx_loom": null,
+   "kind": "devlab",
+   "run": null,
+   "url": null
+  },
+  "local": {
+   "device": {
+    "cpu": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+    "gpu": "AMD Radeon 8060S Graphics",
+    "os": "Ubuntu 24.04"
+   },
+   "hrx_loom": null,
+   "kind": "local",
+   "run": null,
+   "url": null
+  },
+  "local-2": {
+   "device": {
+    "cpu": "AMD RYZEN AI MAX+ PRO 395 w/ Radeon 8060S",
+    "gpu": "AMD Radeon 8060S Graphics",
+    "os": "Ubuntu 24.04"
+   },
+   "hrx_loom": {
+    "hrx_loom": "0.3.0",
+    "hrx_system_sha": "e2c41a720363911c04606ce0f4417e2d55630352",
+    "source": "pypi",
+    "wheel_sha256": "6252bb0df262351175bdb2c4aaca22ffa63d80d791659aa4d2fa5c92a0af426f"
+   },
+   "kind": "local",
+   "run": null,
+   "url": null
+  },
+  "machine-halo3-t68": {
+   "device": {
+    "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "gpu": "AMD Radeon 8060S Graphics",
+    "os": "Ubuntu 24.04.4 LTS"
+   },
+   "environment": {
+    "box": "halo3 (xsj-aimlab-halo-02) (NucBox_EVO-X2; AMD RYZEN AI MAX+ 395 w/ Radeon 8060S, Radeon 8060S gfx1151, 123 GiB RAM visible to the OS; Ubuntu 24.04.4 LTS; firmware American Megatrends International, LLC. EVO-X2 1.12 12/09/2025)",
+    "clock_policy": "power profile performance (powerprofilesctl); power_dpm_force_performance_level auto; sclk DPM levels 600/1100/2900 MHz; package power cap not exposed by hwmon, so not recorded",
+    "cool_start_policy": "each session starts a fresh loom-serve after the GPU has been idle (busy 0 %) with edge temperature <= 60 C for 45 s (wait capped at 480 s, the reached values are recorded); the same policy before every session; sessions strictly one server at a time",
+    "kernel": "7.0.0-43-generic",
+    "mesa": "mesa-vulkan-drivers 25.2.8-0ubuntu0.24.04.5 (not used by Loom)",
+    "power_limit_w": null,
+    "rocm": "none installed (Loom runs on the hrx-loom 0.2.0 HAL; no ROCm runtime)",
+    "uma_split": "2 GiB GPU carve-out (mem_info_vram_total), 110.0 GiB GTT"
+   },
+   "hrx_loom": {
+    "hrx_loom": "0.2.0",
+    "hrx_system_sha": "0cd370f2baaa0cfef47cc23007f1a109906f8a52",
+    "source": "pypi",
+    "wheel_sha256": "5148f9e3a264af400ec4bae38bd7b06bf551d28cc33b7a61d67f7bcefa590438"
+   },
+   "kind": "machine",
+   "run": "halo3-t68",
+   "url": null
+  }
+ },
+ "versions": {
+  "card_generator": "unknown"
+ }
+}

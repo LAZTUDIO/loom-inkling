@@ -1,0 +1,24 @@
+# 运行环境与备份
+.venv/
+.venv.bak-*/
+__pycache__/
+*.pyc
+
+# 模型权重（GGUF 单独下载）
+*.gguf
+*.safetensors
+parameter/
+
+# Loom kernel 程序（从 HuggingFace 获取）
+*.loom
+
+# 下载与运行日志
+*.log
+serve.log
+verify.log
+
+# 升级时的配置备份
+*.bak-*
+
+# 分片下载临时文件
+*.part*
